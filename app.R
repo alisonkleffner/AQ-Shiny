@@ -891,7 +891,10 @@ ui <- navbarPage(
                
                conditionalPanel(condition = "input.run_model_comp_but > 0 && input.corr == true",
                                 tableOutput("corr_table") 
-               ) #CONDITONAL PANEL FOR CORR TABLE -------------------------------------------------------------------------------------------------
+               ), #CONDITONAL PANEL FOR CORR TABLE -------------------------------------------------------------------------------------------------
+               
+               conditionalPanel(condition = "input.run_model_comp_but > 0",
+                                uiOutput("stale_results"))
                
              )#END Main Panel ----------------------------------------------------------------------------------------------------------------------
              
@@ -2759,6 +2762,14 @@ server <- function(input, output, session) {
     ) #end mathjax
   }) ## INFO ON CORR ----------------------------------------------------------------------------------------------------------------------------
 
+  output$stale_results <- renderUI({
+    conditionalPanel(
+      condition = "input.run_model_comp_but > 0",
+     helpText(strong("Note:"), "Stale Results are not automatically cleared. Please start a fresh session for a different input file and rerun necessary models/predictions.")
+    )
+  }) ## INFO ON STALE RESULTS --------------------------------------------------------------------------------------------------------------------
+
+    
   current_selection2 <- reactive({
     vals <- unlist(lapply(rv$ids, function(id) input[[id]]))
     vals <- vals[nzchar(vals)]
